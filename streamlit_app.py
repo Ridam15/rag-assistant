@@ -3,6 +3,10 @@ import requests
 import os
 from pathlib import Path
 import json
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
 
 # FastAPI endpoint
 API_BASE_URL = "http://127.0.0.1:8000"

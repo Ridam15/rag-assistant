@@ -16,6 +16,10 @@ from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
 import html2text
 import base64
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+load_dotenv()
 
 app = FastAPI(title="RAG Assistant API")
 
@@ -47,7 +51,7 @@ html_parser = html2text.HTML2Text()
 html_parser.ignore_links = True
 html_parser.ignore_images = True
 
-# Initialize BM25Retriever with a placeholder to avoid ZeroDivisionError
+# Initialize BM25Retriever with existing Chroma documents to avoid ZeroDivisionError
 initial_docs = vector_store.get().get("documents", [])
 bm25_retriever = BM25Retriever.from_texts(initial_docs if initial_docs else ["placeholder"], k=3)
 
