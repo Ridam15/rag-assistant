@@ -26,7 +26,7 @@ app = FastAPI(title="RAG Assistant API")
 # CORS for Streamlit
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8501", "*"],  # Update for deployed URL
+    allow_origins=["https://rag-assistant-nemwswau7ur6bqdc9enu79.streamlit.app", "http://localhost:8501", "*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
